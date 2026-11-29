@@ -1,0 +1,207 @@
+iso3,country,entity_type,hdi_group,region,hdi_rank_2023,gdi_group_2023,gii_rank_2023
+AFG,Afghanistan,country,Low,SA,181,5,168
+ALB,Albania,country,Very High,ECA,71,2,35
+DZA,Algeria,country,High,AS,96,5,114
+AND,Andorra,country,Very High,,32,,
+AGO,Angola,country,Medium,SSA,148,4,139
+ATG,Antigua and Barbuda,country,Very High,LAC,53,2,63
+ARG,Argentina,country,Very High,LAC,47,1,70
+ARM,Armenia,country,Very High,ECA,69,1,49
+AUS,Australia,country,Very High,,7,1,20
+AUT,Austria,country,Very High,,22,1,10
+AZE,Azerbaijan,country,High,ECA,81,1,80
+BHS,Bahamas,country,Very High,LAC,66,1,81
+BHR,Bahrain,country,Very High,AS,38,2,44
+BGD,Bangladesh,country,Medium,SA,130,4,125
+BRB,Barbados,country,Very High,LAC,69,2,76
+BLR,Belarus,country,Very High,ECA,65,1,27
+BEL,Belgium,country,Very High,,10,1,8
+BLZ,Belize,country,High,LAC,115,1,110
+BEN,Benin,country,Low,SSA,173,5,153
+BTN,Bhutan,country,Medium,SA,125,2,71
+BOL,Bolivia (Plurinational State of),country,High,LAC,108,2,107
+BIH,Bosnia and Herzegovina,country,Very High,ECA,74,2,43
+BWA,Botswana,country,High,SSA,111,1,127
+BRA,Brazil,country,High,LAC,84,1,96
+BRN,Brunei Darussalam,country,Very High,EAP,60,1,66
+BGR,Bulgaria,country,Very High,,55,1,53
+BFA,Burkina Faso,country,Low,SSA,186,5,146
+BDI,Burundi,country,Low,SSA,187,3,132
+CPV,Cabo Verde,country,Medium,SSA,135,2,77
+KHM,Cambodia,country,Medium,EAP,151,3,136
+CMR,Cameroon,country,Medium,SSA,155,5,148
+CAN,Canada,country,Very High,,16,1,18
+CAF,Central African Republic,country,Low,SSA,191,,
+TCD,Chad,country,Low,SSA,190,5,169
+CHL,Chile,country,Very High,LAC,45,2,33
+CHN,China,country,High,EAP,78,1,41
+COL,Colombia,country,High,LAC,83,1,98
+COM,Comoros,country,Medium,SSA,152,3,132
+COG,Congo,country,Medium,SSA,138,4,151
+COD,Congo (Democratic Republic of the),country,Low,SSA,171,5,162
+CRI,Costa Rica,country,Very High,LAC,62,1,55
+HRV,Croatia,country,Very High,,41,1,25
+CUB,Cuba,country,High,LAC,97,1,75
+CYP,Cyprus,country,Very High,,32,1,64
+CZE,Czechia,country,Very High,,29,1,32
+CIV,Côte d'Ivoire,country,Medium,SSA,157,4,159
+DNK,Denmark,country,Very High,,4,1,1
+DJI,Djibouti,country,Low,AS,175,5,122
+DMA,Dominica,country,High,LAC,98,,
+DOM,Dominican Republic,country,High,LAC,89,1,106
+ECU,Ecuador,country,High,LAC,88,1,88
+EGY,Egypt,country,High,AS,100,5,101
+SLV,El Salvador,country,Medium,LAC,132,1,92
+GNQ,Equatorial Guinea,country,Medium,SSA,133,,
+ERI,Eritrea,country,Low,SSA,178,,
+EST,Estonia,country,Very High,,36,1,23
+SWZ,Eswatini (Kingdom of),country,Medium,SSA,126,2,124
+ETH,Ethiopia,country,Low,SSA,180,5,131
+FJI,Fiji,country,High,EAP,111,3,85
+FIN,Finland,country,Very High,,12,1,6
+FRA,France,country,Very High,,26,1,11
+GAB,Gabon,country,High,SSA,108,1,135
+GMB,Gambia,country,Low,SSA,170,2,154
+GEO,Georgia,country,Very High,ECA,57,1,66
+DEU,Germany,country,Very High,,5,1,21
+GHA,Ghana,country,Medium,SSA,143,3,138
+GRC,Greece,country,Very High,,34,2,34
+GRD,Grenada,country,High,LAC,80,1,58
+GTM,Guatemala,country,Medium,LAC,137,3,121
+GIN,Guinea,country,Low,SSA,179,5,163
+GNB,Guinea-Bissau,country,Low,SSA,174,5,166
+GUY,Guyana,country,High,LAC,89,1,109
+HTI,Haiti,country,Medium,LAC,166,3,165
+HND,Honduras,country,Medium,LAC,139,2,112
+HKG,"Hong Kong, China (SAR)",country,Very High,,8,1,
+HUN,Hungary,country,Very High,,46,1,54
+ISL,Iceland,country,Very High,,1,1,7
+IND,India,country,Medium,SA,130,5,102
+IDN,Indonesia,country,High,EAP,113,3,108
+IRN,Iran (Islamic Republic of),country,High,SA,75,5,123
+IRQ,Iraq,country,Medium,AS,126,5,148
+IRL,Ireland,country,Very High,,11,1,19
+ISR,Israel,country,Very High,,27,1,27
+ITA,Italy,country,Very High,,29,1,15
+JAM,Jamaica,country,High,LAC,117,1,88
+JPN,Japan,country,Very High,,23,2,22
+JOR,Jordan,country,High,AS,100,5,111
+KAZ,Kazakhstan,country,Very High,ECA,60,1,50
+KEN,Kenya,country,Medium,SSA,143,3,143
+KIR,Kiribati,country,Medium,EAP,140,1,
+PRK,Korea (Democratic People's Rep. of),country,Other Countries or Territories,EAP,,,
+KOR,Korea (Republic of),country,Very High,,20,2,12
+KWT,Kuwait,country,Very High,AS,52,1,51
+KGZ,Kyrgyzstan,country,High,ECA,117,2,83
+LAO,Lao People's Democratic Republic,country,Medium,EAP,147,4,117
+LVA,Latvia,country,Very High,,41,2,38
+LBN,Lebanon,country,High,AS,102,1,91
+LSO,Lesotho,country,Medium,SSA,167,1,144
+LBR,Liberia,country,Low,SSA,177,5,167
+LBY,Libya,country,High,AS,115,2,65
+LIE,Liechtenstein,country,Very High,,17,2,
+LTU,Lithuania,country,Very High,,39,1,24
+LUX,Luxembourg,country,Very High,,25,1,17
+MDG,Madagascar,country,Low,SSA,183,3,156
+MWI,Malawi,country,Low,SSA,172,3,155
+MYS,Malaysia,country,Very High,EAP,67,2,47
+MDV,Maldives,country,High,SA,93,1,79
+MLI,Mali,country,Low,SSA,188,5,164
+MLT,Malta,country,Very High,,24,1,36
+MHL,Marshall Islands,country,High,EAP,108,2,
+MRT,Mauritania,country,Medium,SSA,163,5,161
+MUS,Mauritius,country,Very High,SSA,73,2,87
+MEX,Mexico,country,High,LAC,81,1,88
+FSM,Micronesia (Federated States of),country,Medium,EAP,149,2,
+MDA,Moldova (Republic of),country,High,ECA,86,2,42
+MCO,Monaco,country,Other Countries or Territories,,,,
+MNG,Mongolia,country,High,EAP,104,2,72
+MNE,Montenegro,country,Very High,ECA,48,1,40
+MAR,Morocco,country,High,AS,120,5,113
+MOZ,Mozambique,country,Low,SSA,182,4,120
+MMR,Myanmar,country,Medium,EAP,150,3,118
+NAM,Namibia,country,Medium,SSA,136,1,116
+NRU,Nauru,country,High,EAP,124,2,
+NPL,Nepal,country,Medium,SA,145,5,125
+NLD,Netherlands,country,Very High,,8,2,5
+NZL,New Zealand,country,Very High,,17,2,30
+NIC,Nicaragua,country,High,LAC,123,2,103
+NER,Niger,country,Low,SSA,188,5,160
+NGA,Nigeria,country,Medium,SSA,164,5,171
+MKD,North Macedonia,country,Very High,ECA,68,2,37
+NOR,Norway,country,Very High,,2,1,2
+OMN,Oman,country,Very High,AS,50,3,57
+PAK,Pakistan,country,Low,SA,168,5,145
+PLW,Palau,country,High,EAP,84,1,
+PSE,"Palestine, State of",country,Medium,AS,133,3,
+PAN,Panama,country,Very High,LAC,59,1,94
+PNG,Papua New Guinea,country,Medium,EAP,160,3,156
+PRY,Paraguay,country,High,LAC,99,1,104
+PER,Peru,country,High,LAC,79,2,83
+PHL,Philippines,country,High,EAP,117,1,86
+POL,Poland,country,Very High,,35,1,29
+PRT,Portugal,country,Very High,,40,1,26
+QAT,Qatar,country,Very High,AS,43,2,52
+ROU,Romania,country,Very High,,55,1,59
+RUS,Russian Federation,country,Very High,,64,1,45
+RWA,Rwanda,country,Medium,SSA,159,4,99
+KNA,Saint Kitts and Nevis,country,Very High,LAC,58,,
+LCA,Saint Lucia,country,High,LAC,103,1,82
+VCT,Saint Vincent and the Grenadines,country,High,LAC,76,,
+WSM,Samoa,country,High,EAP,122,2,105
+SMR,San Marino,country,Very High,,29,1,
+STP,Sao Tome and Principe,country,Medium,SSA,141,1,130
+SAU,Saudi Arabia,country,Very High,AS,37,3,61
+SEN,Senegal,country,Low,SSA,169,4,127
+SRB,Serbia,country,Very High,ECA,62,1,38
+SYC,Seychelles,country,Very High,SSA,54,1,
+SLE,Sierra Leone,country,Low,SSA,185,5,152
+SGP,Singapore,country,Very High,EAP,13,1,8
+SVK,Slovakia,country,Very High,,44,1,48
+SVN,Slovenia,country,Very High,,21,1,14
+SLB,Solomon Islands,country,Medium,EAP,156,3,118
+SOM,Somalia,country,Low,AS,192,5,170
+ZAF,South Africa,country,High,SSA,106,1,95
+SSD,South Sudan,country,Low,SSA,193,,
+ESP,Spain,country,Very High,,28,1,15
+LKA,Sri Lanka,country,High,SA,89,2,93
+SDN,Sudan,country,Low,AS,176,5,158
+SUR,Suriname,country,High,LAC,114,1,97
+SWE,Sweden,country,Very High,,5,1,3
+CHE,Switzerland,country,Very High,,2,1,4
+SYR,Syrian Arab Republic,country,Medium,AS,162,5,127
+TJK,Tajikistan,country,Medium,ECA,128,3,68
+TZA,Tanzania (United Republic of),country,Medium,SSA,165,2,134
+THA,Thailand,country,High,EAP,76,1,73
+TLS,Timor-Leste,country,Medium,EAP,142,3,99
+TGO,Togo,country,Medium,SSA,161,5,150
+TON,Tonga,country,High,EAP,92,1,115
+TTO,Trinidad and Tobago,country,Very High,LAC,72,1,69
+TUN,Tunisia,country,High,AS,105,3,62
+TKM,Turkmenistan,country,High,ECA,95,,
+TUV,Tuvalu,country,Medium,EAP,129,2,
+TUR,Türkiye,country,Very High,ECA,51,3,59
+UGA,Uganda,country,Medium,SSA,157,4,141
+UKR,Ukraine,country,High,ECA,87,2,
+ARE,United Arab Emirates,country,Very High,AS,15,2,13
+GBR,United Kingdom,country,Very High,,13,1,31
+USA,United States,country,Very High,,17,1,45
+URY,Uruguay,country,Very High,LAC,48,1,56
+UZB,Uzbekistan,country,High,ECA,107,2,74
+VUT,Vanuatu,country,Medium,EAP,146,2,147
+VEN,Venezuela (Bolivarian Republic of),country,High,LAC,121,1,137
+VNM,Viet Nam,country,High,EAP,93,1,78
+YEM,Yemen,country,Low,AS,184,5,172
+ZMB,Zambia,country,Medium,SSA,154,3,141
+ZWE,Zimbabwe,country,Medium,SSA,153,3,140
+ZZA.VHHD,Very high human development,hdi_group,,,,,
+ZZB.HHD,High human development,hdi_group,,,,,
+ZZC.MHD,Medium human development,hdi_group,,,,,
+ZZD.LHD,Low human development,hdi_group,,,,,
+ZZE.AS,Arab States,region,,,,,
+ZZF.EAP,East Asia and the Pacific,region,,,,,
+ZZG.ECA,Europe and Central Asia,region,,,,,
+ZZH.LAC,Latin America and the Caribbean,region,,,,,
+ZZI.SA,South Asia,region,,,,,
+ZZJ.SSA,Sub-Saharan Africa,region,,,,,
+ZZK.WORLD,World,world,,,,,
