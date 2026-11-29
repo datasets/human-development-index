@@ -1,8 +1,8 @@
 {
   "name": "human-development-index",
   "title": "Human Development Index and its components by country, 1990-2023 (UNDP HDR 2025)",
-  "description": "The Human Development Index (HDI) and its four components (life expectancy at birth, expected years of schooling, mean years of schooling, gross national income per capita in 2021 PPP dollars), plus the inequality-adjusted HDI (IHDI), Gender Development Index (GDI), Gender Inequality Index (GII) and planetary pressures-adjusted HDI (PHDI), for 195 countries and territories (193 with an HDI), UNDP's four human development groups, six developing regions and the world, 1990-2023 (IHDI from 2010). Tidy long format, one row per country, indicator and year. Source: UNDP Human Development Report Office, Human Development Report 2025 composite indices time series. UNDP recalculates the whole series each edition, so values are not comparable with those published in earlier reports.",
-  "status": "structured",
+  "description": "The Human Development Index (HDI) and its four components (life expectancy at birth, expected years of schooling, mean years of schooling, gross national income per capita in 2021 PPP dollars), plus the inequality-adjusted HDI (IHDI), Gender Development Index (GDI), Gender Inequality Index (GII) and planetary pressures-adjusted HDI (PHDI), for 195 countries and territories (193 with an HDI), UNDP's four human development groups, six developing regions and the world, 1990-2023 (IHDI from 2010). Tidy long format, one row per country, territory or aggregate, indicator and year with a published value. Source: UNDP Human Development Report Office, Human Development Report 2025 composite indices time series. UNDP recalculates the whole series each edition, so values are not comparable with those published in other reports; this dataset is refreshed to each new edition.",
+  "status": "monitored",
   "version": "2025.0.0",
   "licenses": [
     {
@@ -29,7 +29,7 @@
       "path": "https://hdr.undp.org/terms-use"
     }
   ],
-  "upkeep": { "mode": "frozen", "snapshot": "2026-11-29" },
+  "upkeep": { "mode": "living", "refresh": "annual", "workflow": ".github/workflows/update.yml" },
   "resources": [
     {
       "path": "data/hdi.csv",
@@ -45,7 +45,7 @@
           { "name": "entity_type", "type": "string", "description": "country (a country or territory), hdi_group (one of UNDP's four human development groups), region (one of UNDP's six developing regions) or world. Filter to country before ranking or counting countries.", "constraints": { "enum": ["country", "hdi_group", "region", "world"] } },
           { "name": "year", "type": "integer", "description": "Year the value refers to, 1990-2023." },
           { "name": "indicator", "type": "string", "description": "hdi: Human Development Index (0-1). life_expectancy: life expectancy at birth, years. expected_years_schooling: expected years of schooling, years. mean_years_schooling: mean years of schooling (adults 25 and older), years. gni_per_capita: gross national income per capita, 2021 PPP dollars. ihdi: inequality-adjusted HDI (0-1; 2010-2023 only). gdi: Gender Development Index (female HDI / male HDI). gii: Gender Inequality Index (0-1, higher is more unequal). phdi: planetary pressures-adjusted HDI (0-1).", "constraints": { "enum": ["hdi", "life_expectancy", "expected_years_schooling", "mean_years_schooling", "gni_per_capita", "ihdi", "gdi", "gii", "phdi"] } },
-          { "name": "value", "type": "number", "description": "Value as published by UNDP in the HDR 2025 time series, unrounded. Country-years with no published value are left out (no row)." }
+          { "name": "value", "type": "number", "description": "Value as published by UNDP in the HDR 2025 time series, without additional rounding. Missing indicator values are omitted rather than represented by rows." }
         ],
         "primaryKey": ["iso3", "indicator", "year"]
       }
@@ -53,7 +53,7 @@
     {
       "path": "data/countries.csv",
       "name": "countries",
-      "title": "Countries, territories and aggregates, with UNDP group, region and 2023 ranks",
+      "title": "Countries, territories and aggregates, with UNDP group, region and latest-year ranks",
       "mediatype": "text/csv",
       "format": "csv",
       "encoding": "utf-8",
@@ -64,9 +64,10 @@
           { "name": "entity_type", "type": "string", "description": "country, hdi_group, region or world.", "constraints": { "enum": ["country", "hdi_group", "region", "world"] } },
           { "name": "hdi_group", "type": "string", "description": "UNDP human development group from the 2023 HDI: Very High, High, Medium, Low, or Other Countries or Territories (no HDI computed). Empty for aggregates." },
           { "name": "region", "type": "string", "description": "UNDP developing region: AS (Arab States), EAP (East Asia and the Pacific), ECA (Europe and Central Asia), LAC (Latin America and the Caribbean), SA (South Asia), SSA (Sub-Saharan Africa). Empty for countries UNDP does not place in a developing region, and for aggregates." },
-          { "name": "hdi_rank_2023", "type": "integer", "description": "HDI rank in 2023 (1 = highest; tied countries share a rank). Empty where there is no HDI." },
-          { "name": "gdi_group_2023", "type": "integer", "description": "GDI group in 2023, 1-5 (1 = female and male HDI closest to equal). Empty where there is no GDI." },
-          { "name": "gii_rank_2023", "type": "integer", "description": "GII rank in 2023 (1 = least gender inequality). Empty where there is no GII." }
+          { "name": "rank_year", "type": "integer", "description": "Year the ranks and GDI group refer to: the latest year in the edition (2023 in HDR 2025)." },
+          { "name": "hdi_rank", "type": "integer", "description": "HDI rank in rank_year (1 = highest; tied countries share a rank). Empty for aggregates and countries or territories without an HDI." },
+          { "name": "gdi_group", "type": "integer", "description": "GDI group in rank_year, 1-5 (1 = female and male HDI closest to equal). Empty for aggregates and countries or territories without a GDI." },
+          { "name": "gii_rank", "type": "integer", "description": "GII rank in rank_year (1 = least gender inequality). Empty for aggregates and countries or territories without a GII." }
         ],
         "primaryKey": ["iso3"]
       }
@@ -75,7 +76,7 @@
   "views": [
     {
       "name": "hdi-by-group-chart",
-      "title": "Human Development Index by UNDP human development group and world, 1990-2023 (HDR 2025)",
+      "title": "Human Development Index by UNDP human development group and world, 1990-2023 (HDR 2025 recalculated series; do not compare editions)",
       "resources": ["hdi"],
       "specType": "vega-lite",
       "spec": {

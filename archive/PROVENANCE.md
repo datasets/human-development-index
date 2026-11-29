@@ -1,6 +1,6 @@
 # Provenance
 
-All files were fetched on 2026-11-29 by `scripts/fetch.mjs` with the User-Agent `datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)`. The site answered every request with HTTP 200.
+All files were fetched on 2026-11-29 by `scripts/fetch.mjs` with the User-Agent `datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)`. The site answered every request with HTTP 200. `scripts/fetch.mjs` finds the latest edition's time series by its `HDRnn_Composite_indices_complete_time_series.csv` link on the downloads page, so each refresh may replace these files; `archive/sources.json` lists the files of the latest fetch with their sizes and SHA-256 hashes. The table below is the first release (HDR 2025).
 
 | File | URL | sha256 |
 |---|---|---|
@@ -37,6 +37,6 @@ and recommends this text to accompany publication of the HDI dataset (quoted as 
 
 > "The entire series of Human Development Index (HDI) values and rankings are recalculated every year using the same the most recent (revised) data and functional forms. The HDI rankings and values in the 2014 Human Development Report cannot therefore be compared directly to indices published in previous Reports. [...]"
 
-We label the licence CC-BY-3.0 in `datapackage.json` (the checker's allowlist has no IGO variant), with the IGO licence named and linked in its title, as for `world-population-prospects`. Changes made: reshaped from wide to long, subset of indicators, re-encoded to UTF-8, aggregates flagged. The "latest available data" request is met by naming the edition everywhere and telling readers to use a newer edition when UNDP publishes one; this dataset is a frozen snapshot of HDR 2025.
+We label the licence CC-BY-3.0 in `datapackage.json` (the checker's allowlist has no IGO variant), with the IGO licence named and linked in its title, as for `world-population-prospects`. Changes made: reshaped from wide to long, subset of indicators, re-encoded to UTF-8, aggregates flagged. UNDP's terms require data incorporated into internal servers to remain current and comply with updates; identifying the edition alone would not establish compliance. This package is therefore living: a monthly job (`.github/workflows/update.yml`) checks the downloads page and replaces the whole series when UNDP publishes a new edition or revises the current one. The edition used is named throughout, since values are not comparable across editions.
 
 Recommended citation (metadata workbook): "Source: UNDP (United Nations Development Programme). 2025. Human Development Report 2025 - A matter of choice: People and possibilities in the age of AI. New York."

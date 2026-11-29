@@ -1,0 +1,52 @@
+# Checks UNDP's Human Development Report downloads page for the latest composite
+# indices time series (a new HDRnn edition, or a revised file within an edition),
+# downloads it and rebuilds data/*.csv. UNDP publishes a new edition about once a
+# year, at no fixed date, so this runs monthly (4th, UTC) and commits only when
+# the data changed. A new edition also opens an issue: the README, PACK.md,
+# FACT.md and datapackage.json title, description and version describe a
+# specific edition and need a human pass.
+name: update
+on:
+  schedule:
+    - cron: "17 7 4 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Record the current edition
+        id: before
+        run: echo "edition=$(node -p 'require("./archive/sources.json").edition')" >> "$GITHUB_OUTPUT"
+      - name: Fetch the latest UNDP files
+        run: node scripts/fetch.mjs
+      - name: Build CSVs
+        run: node scripts/build.mjs
+      - name: Commit if the data changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ steps.before.outputs.edition }}
+        run: |
+          if git diff --quiet -- data/; then
+            echo "UNDP data unchanged; nothing to commit"
+            exit 0
+          fi
+          after=$(node -p 'require("./archive/sources.json").edition')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/ archive/
+          git commit -m "Update Human Development Index data from UNDP ($after)"
+          git push
+          if [ "$after" != "$BEFORE" ]; then
+            gh issue create --title "New UNDP edition: $after replaces $BEFORE" \
+              --body "The refresh job rebuilt data/ from $after. Update README.md (edition, years, What stands out), PACK.md, FACT.md (rerun its command), archive/PROVENANCE.md and the datapackage.json title, description, version and chart title, then run the dataset check."
+          fi

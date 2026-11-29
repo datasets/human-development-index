@@ -1,11 +1,16 @@
 // Builds data/hdi.csv (long: country x indicator x year) and data/countries.csv
-// from UNDP's HDR 2025 composite indices time series in archive/.
+// from the UNDP Human Development Report composite indices time series that
+// scripts/fetch.mjs recorded in archive/sources.json (HDR 2025 at first release).
 // Run from the dataset root: node scripts/build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const SRC = "archive/HDR25_Composite_indices_complete_time_series.csv";
-// UNDP publishes this file in Windows-1252 (Côte d'Ivoire, Türkiye), not UTF-8.
-const text = new TextDecoder("windows-1252").decode(readFileSync(SRC));
+const sources = JSON.parse(readFileSync("archive/sources.json", "utf8"));
+const SRC = `archive/${sources.files.find((f) => /_Composite_indices_complete_time_series\.csv$/.test(f.name)).name}`;
+// UNDP published the HDR 2025 file in Windows-1252 (Côte d'Ivoire, Türkiye), not
+// UTF-8. Use UTF-8 if a later file is valid UTF-8, else Windows-1252.
+const raw = readFileSync(SRC);
+let text;
+try { text = new TextDecoder("utf-8", { fatal: true }).decode(raw); } catch { text = new TextDecoder("windows-1252").decode(raw); }
 
 function parseCSV(s) {
   const rows = []; let row = [], f = "", q = false;
@@ -49,6 +54,9 @@ const AGG = {
 };
 
 const years = [...new Set(header.map(h => h.match(/^hdi_(\d{4})$/)?.[1]).filter(Boolean))];
+// Ranks and GDI groups are for the latest year in the edition (2023 in HDR 2025).
+const rankYear = years.at(-1);
+for (const k of [`hdi_rank_${rankYear}`, `gdi_group_${rankYear}`, `gii_rank_${rankYear}`]) if (!(k in col)) throw new Error(`no ${k} column`);
 const fail = [];
 const countries = [], long = [];
 const seen = new Set();
@@ -64,7 +72,7 @@ for (const r of recs) {
   countries.push({
     iso3, country: name, entity_type: type,
     hdi_group: r[col.hdicode], region: r[col.region],
-    hdi_rank_2023: r[col.hdi_rank_2023], gdi_group_2023: r[col.gdi_group_2023], gii_rank_2023: r[col.gii_rank_2023],
+    rank_year: rankYear, hdi_rank: r[col[`hdi_rank_${rankYear}`]], gdi_group: r[col[`gdi_group_${rankYear}`]], gii_rank: r[col[`gii_rank_${rankYear}`]],
   });
   for (const [code, ind] of INDICATORS) {
     for (const y of years) {
@@ -91,7 +99,8 @@ for (const x of long) {
     const h = get.get(`${x.iso3}|hdi|${x.year}`);
     if (h !== undefined && v > h + 1e-9) fail.push(`${x.indicator} above hdi ${x.iso3} ${x.year} ${v}>${h}`);
   }
-  // Recompute the HDI from its four components (HDR 2025 technical notes:
+  // Recompute the HDI from its four components (HDR 2025 technical notes; a
+  // new edition that changes the goalposts fails here and needs a review:
   // goalposts LE 20-85, EYS 0-18, MYS 0-15, GNI 100-75,000 2021 PPP$, capped at 1).
   if (x.indicator === "hdi" && x.entity_type === "country") {
     const g = i => get.get(`${x.iso3}|${i}|${x.year}`);
@@ -111,7 +120,7 @@ const esc = v => (/[",\n]/.test(v) ? `"${String(v).replace(/"/g, '""')}"` : Stri
 const write = (path, rows, cols) => writeFileSync(path, [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c] ?? "")).join(","))].join("\n") + "\n");
 
 write("data/hdi.csv", long, ["iso3", "country", "entity_type", "year", "indicator", "value"]);
-write("data/countries.csv", countries, ["iso3", "country", "entity_type", "hdi_group", "region", "hdi_rank_2023", "gdi_group_2023", "gii_rank_2023"]);
+write("data/countries.csv", countries, ["iso3", "country", "entity_type", "hdi_group", "region", "rank_year", "hdi_rank", "gdi_group", "gii_rank"]);
 console.log(`hdi.csv ${long.length} rows; countries.csv ${countries.length} rows; years ${years[0]}-${years.at(-1)}`);
 console.log(`HDI recomputed from components for ${hdiChecked} country-years, max abs difference ${hdiMaxDiff.toFixed(5)}`);
 const counts = {}; for (const x of long) counts[x.indicator] = (counts[x.indicator] || 0) + 1; console.log(counts);

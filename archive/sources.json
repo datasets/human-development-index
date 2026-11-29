@@ -1,0 +1,34 @@
+{
+  "edition": "HDR 2025",
+  "retrieved": "2026-11-29",
+  "files": [
+    {
+      "name": "HDR25_Composite_indices_complete_time_series.csv",
+      "url": "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv",
+      "bytes": 2001263,
+      "sha256": "61ed82e5b66c88dfca8ff9fac775c63981ecab6a254862af97acacc41c143117",
+      "lastModified": null
+    },
+    {
+      "name": "HDR25_Composite_indices_metadata.xlsx",
+      "url": "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_metadata.xlsx",
+      "bytes": 13731,
+      "sha256": "b4128881e81d208aa75920114e1189ca01dcea41c7d8e977732e9342f6de0a8d",
+      "lastModified": null
+    },
+    {
+      "name": "documentation-and-downloads.html",
+      "url": "https://hdr.undp.org/data-center/documentation-and-downloads",
+      "bytes": 44512,
+      "sha256": "021bca0a5adc2fc1d07f6da10774d51bfbdfbda31afbcafce381d04f3f5e837b",
+      "lastModified": null
+    },
+    {
+      "name": "terms-use.html",
+      "url": "https://hdr.undp.org/terms-use",
+      "bytes": 24616,
+      "sha256": "a0ed23533cd2d826a2eb1e8989cd2d5563269e26fbe0f4cd02c567829632966e",
+      "lastModified": null
+    }
+  ]
+}
