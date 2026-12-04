@@ -1,34 +1,34 @@
 {
-  "edition": "HDR 2025",
-  "retrieved": "2026-11-29",
+  "edition": "HDR 2026",
+  "retrieved": "2026-12-04",
   "files": [
     {
-      "name": "HDR25_Composite_indices_complete_time_series.csv",
-      "url": "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv",
-      "bytes": 2001263,
-      "sha256": "61ed82e5b66c88dfca8ff9fac775c63981ecab6a254862af97acacc41c143117",
-      "lastModified": null
+      "name": "HDR26_Composite_indices_complete_time_series.csv",
+      "url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv",
+      "bytes": 2170730,
+      "sha256": "87a62b603feb86467f393eacb87dbc3d5049d3ed676dd0786713a0d48c97ff67",
+      "lastModified": "Fri, 27 Nov 2026 13:49:52 GMT"
     },
     {
-      "name": "HDR25_Composite_indices_metadata.xlsx",
-      "url": "https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_metadata.xlsx",
-      "bytes": 13731,
-      "sha256": "b4128881e81d208aa75920114e1189ca01dcea41c7d8e977732e9342f6de0a8d",
-      "lastModified": null
+      "name": "HDR26_Composite_indices_metadata.xlsx",
+      "url": "https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_metadata.xlsx",
+      "bytes": 21060,
+      "sha256": "68952152335eb599455c4d678ff8c73e2c95b4cb4c91754f28217aeddae8f481",
+      "lastModified": "Mon, 16 Nov 2026 18:55:17 GMT"
     },
     {
       "name": "documentation-and-downloads.html",
       "url": "https://hdr.undp.org/data-center/documentation-and-downloads",
-      "bytes": 44512,
-      "sha256": "021bca0a5adc2fc1d07f6da10774d51bfbdfbda31afbcafce381d04f3f5e837b",
-      "lastModified": null
+      "bytes": 43405,
+      "sha256": "6994c8a95e263766fa76b25af447ffb55e82e6cd9cffb67c7fedd2e36f17c4c3",
+      "lastModified": "Fri, 04 Dec 2026 14:42:11 GMT"
     },
     {
       "name": "terms-use.html",
       "url": "https://hdr.undp.org/terms-use",
-      "bytes": 24616,
-      "sha256": "a0ed23533cd2d826a2eb1e8989cd2d5563269e26fbe0f4cd02c567829632966e",
-      "lastModified": null
+      "bytes": 24658,
+      "sha256": "288aeeec5facb1951d57ce913d7c0eb499398eda0c2d6cf7fa9071ed2d03f545",
+      "lastModified": "Fri, 04 Dec 2026 14:50:34 GMT"
     }
   ]
 }
