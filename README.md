@@ -1,3 +1,7 @@
+HDI, its health, education and income components, and related inequality and gender indices by country and year. UNDP Human Development Report 2025, covering 1990–2023 where available. Use this edition consistently: UNDP revises historical values in each report.
+
+## Coverage and sources
+
 The Human Development Index (HDI) and its parts for every country UNDP covers, 1990 to 2023, from the Human Development Report 2025 (HDR 2025). The HDI combines a long and healthy life (life expectancy at birth), knowledge (expected and mean years of schooling) and a decent standard of living (gross national income per capita, 2021 PPP dollars) into one number between 0 and 1. Alongside it are UNDP's inequality-adjusted HDI (IHDI), Gender Development Index (GDI), Gender Inequality Index (GII) and planetary pressures-adjusted HDI (PHDI). It covers 195 countries and territories (193 with an HDI), UNDP's four human development groups, its six developing regions and the world. In 2023 the world HDI was 0.756.
 
 **One edition at a time.** UNDP recalculates the whole series back to 1990 in every report, with revised data. These are the HDR 2025 values: do not mix them with HDI values or ranks from other reports. When UNDP publishes a new edition, this dataset replaces the whole series with it.

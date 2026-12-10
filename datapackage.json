@@ -1,7 +1,7 @@
 {
   "name": "human-development-index",
-  "title": "Human Development Index and its components by country, 1990-2023 (UNDP HDR 2025)",
-  "description": "The Human Development Index (HDI) and its four components (life expectancy at birth, expected years of schooling, mean years of schooling, gross national income per capita in 2021 PPP dollars), plus the inequality-adjusted HDI (IHDI), Gender Development Index (GDI), Gender Inequality Index (GII) and planetary pressures-adjusted HDI (PHDI), for 195 countries and territories (193 with an HDI), UNDP's four human development groups, six developing regions and the world, 1990-2023 (IHDI from 2010). Tidy long format, one row per country, territory or aggregate, indicator and year with a published value. Source: UNDP Human Development Report Office, Human Development Report 2025 composite indices time series. UNDP recalculates the whole series each edition, so values are not comparable with those published in other reports; this dataset is refreshed to each new edition.",
+  "title": "Human Development Index and Components, 1990–2023 (UNDP)",
+  "description": "HDI, its health, education and income components, and related inequality and gender indices by country and year. UNDP Human Development Report 2025, covering 1990–2023 where available. Use this edition consistently: UNDP revises historical values in each report.",
   "status": "monitored",
   "version": "2025.0.0",
   "licenses": [
