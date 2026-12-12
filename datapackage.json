@@ -1,7 +1,7 @@
 {
   "name": "human-development-index",
-  "title": "Human Development Index and Components, 1990–2023 (UNDP)",
-  "description": "HDI, its health, education and income components, and related inequality and gender indices by country and year. UNDP Human Development Report 2025, covering 1990–2023 where available. Use this edition consistently: UNDP revises historical values in each report.",
+  "title": "Human Development Index by Country (UNDP)",
+  "description": "In 2020 human development went backwards in two out of three countries, the only year since 1990 that the world's score fell. UNDP's Human Development Index, which combines life expectancy, schooling and income into one score from 0 to 1, with its parts and related inequality and gender indices, for 193 countries from 1990 to 2025.",
   "status": "monitored",
   "version": "2025.0.0",
   "licenses": [
@@ -76,22 +76,83 @@
   "views": [
     {
       "name": "hdi-by-group-chart",
-      "title": "Human Development Index by UNDP human development group and world, 1990-2023 (HDR 2025 recalculated series; do not compare editions)",
-      "resources": ["hdi"],
+      "title": "Human development fell worldwide in 2020, the only drop since 1990",
+      "resources": [
+        "hdi"
+      ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
         "height": 340,
         "transform": [
-          { "filter": "datum.indicator === 'hdi' && (datum.entity_type === 'hdi_group' || datum.entity_type === 'world')" }
+          {
+            "filter": "datum.indicator === 'hdi' && (datum.entity_type === 'hdi_group' || datum.entity_type === 'world')"
+          }
         ],
-        "mark": { "type": "line", "point": false },
+        "mark": {
+          "type": "line",
+          "point": false
+        },
         "encoding": {
-          "x": { "field": "year", "type": "quantitative", "title": "Year", "axis": { "format": "d" } },
-          "y": { "field": "value", "type": "quantitative", "title": "HDI", "scale": { "domain": [0.3, 1] } },
-          "color": { "field": "country", "type": "nominal", "title": "Group", "sort": ["Very high human development", "High human development", "World", "Medium human development", "Low human development"] }
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d"
+            },
+            "scale": {
+              "domain": [
+                1990,
+                2025
+              ]
+            }
+          },
+          "y": {
+            "field": "value",
+            "type": "quantitative",
+            "title": "Human Development Index (0 to 1)",
+            "scale": {
+              "domain": [
+                0.3,
+                1
+              ]
+            }
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": "Group",
+            "sort": [
+              "Very high human development",
+              "High human development",
+              "World",
+              "Medium human development",
+              "Low human development"
+            ]
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "type": "nominal",
+              "title": "Group"
+            },
+            {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "value",
+              "type": "quantitative",
+              "format": ".3f",
+              "title": "HDI"
+            }
+          ]
         }
-      }
+      },
+      "description": "Human Development Index (0 to 1) for the world and UNDP's four development groups."
     }
   ]
 }

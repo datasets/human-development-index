@@ -1,4 +1,4 @@
-HDI, its health, education and income components, and related inequality and gender indices by country and year. UNDP Human Development Report 2025, covering 1990–2023 where available. Use this edition consistently: UNDP revises historical values in each report.
+In 2020 human development went backwards in two out of three countries, the only year since 1990 that the world's score fell. UNDP's Human Development Index, which combines life expectancy, schooling and income into one score from 0 to 1, with its parts and related inequality and gender indices, for 193 countries from 1990 to 2025.
 
 ## Coverage and sources
 
@@ -8,9 +8,9 @@ The Human Development Index (HDI) and its parts for every country UNDP covers, 1
 
 ## What stands out
 
-In 2020 the HDI fell in 128 of the 192 countries with a value for both 2019 and 2020, and in 2021 it fell in 84 of the 192 with values for both 2020 and 2021. In no other year from 1991 to 2023 did it fall in more than 29 countries (1992); in 2023 it fell in 11. The world HDI dropped from 0.745 in 2019 to 0.742 in 2020 and 2021, then rose to 0.752 in 2022 and 0.756 in 2023. A decline means a strictly lower published HDI at three-decimal precision than in the preceding year. Counts include only countries and territories with values in both years and exclude aggregates. All comparisons use HDR 2025's recalculated series; do not compare values or ranks across editions.
+In 2020 the HDI fell in 129 of the 192 countries with a value for both 2019 and 2020, and in 2021 it fell in 76. In no other year from 1991 to 2025 did it fall in more than 38 countries (2009); in 2025 it fell in 7. The world HDI dropped from 0.744 in 2019 to 0.741 in 2020, its only fall since 1990, and reached 0.764 in 2025. A decline means a strictly lower published HDI at three-decimal precision than in the preceding year. Counts include only countries and territories with values in both years and exclude aggregates. All comparisons use HDR 2026's recalculated series; do not compare values or ranks across editions.
 
-In 2023 Iceland had the highest HDI (0.972) and South Sudan the lowest (0.388).
+In 2025 Iceland had the highest HDI (0.975) and South Sudan the lowest (0.41).
 
 ## Data
 
