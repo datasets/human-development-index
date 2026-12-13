@@ -1,21 +1,21 @@
 # Provenance
 
-All files were fetched on 2026-11-29 by `scripts/fetch.mjs` with the User-Agent `datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)`. The site answered every request with HTTP 200. `scripts/fetch.mjs` finds the latest edition's time series by its `HDRnn_Composite_indices_complete_time_series.csv` link on the downloads page, so each refresh may replace these files; `archive/sources.json` lists the files of the latest fetch with their sizes and SHA-256 hashes. The table below is the first release (HDR 2025).
+The current files are UNDP's Human Development Report 2026 (HDR 2026) release, fetched on 2026-12-04 by the monthly refresh job (`scripts/fetch.mjs`, User-Agent `datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)`; the script stops on any unsuccessful HTTP response, so every request succeeded). `scripts/fetch.mjs` finds the latest edition's time series by its `HDRnn_Composite_indices_complete_time_series.csv` link on the downloads page, so each refresh may replace these files; `archive/sources.json` lists the files of the latest fetch with their sizes, SHA-256 hashes and the server's Last-Modified dates. The first release used HDR 2025 (data to 2023), fetched on 2026-11-29; those files remain in the git history.
 
-| File | URL | sha256 |
-|---|---|---|
-| `HDR25_Composite_indices_complete_time_series.csv` | https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_complete_time_series.csv | `61ed82e5b66c88dfca8ff9fac775c63981ecab6a254862af97acacc41c143117` |
-| `HDR25_Composite_indices_metadata.xlsx` | https://hdr.undp.org/sites/default/files/2025_HDR/HDR25_Composite_indices_metadata.xlsx | `b4128881e81d208aa75920114e1189ca01dcea41c7d8e977732e9342f6de0a8d` |
-| `documentation-and-downloads.html` | https://hdr.undp.org/data-center/documentation-and-downloads | `021bca0a5adc2fc1d07f6da10774d51bfbdfbda31afbcafce381d04f3f5e837b` |
-| `terms-use.html` | https://hdr.undp.org/terms-use | `a0ed23533cd2d826a2eb1e8989cd2d5563269e26fbe0f4cd02c567829632966e` |
+| File | URL | Last-Modified | sha256 |
+|---|---|---|---|
+| `HDR26_Composite_indices_complete_time_series.csv` | https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_complete_time_series.csv | 27 Nov 2026 | `87a62b603feb86467f393eacb87dbc3d5049d3ed676dd0786713a0d48c97ff67` |
+| `HDR26_Composite_indices_metadata.xlsx` | https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Composite_indices_metadata.xlsx | 16 Nov 2026 | `68952152335eb599455c4d678ff8c73e2c95b4cb4c91754f28217aeddae8f481` |
+| `documentation-and-downloads.html` | https://hdr.undp.org/data-center/documentation-and-downloads | 4 Dec 2026 | `6994c8a95e263766fa76b25af447ffb55e82e6cd9cffb67c7fedd2e36f17c4c3` |
+| `terms-use.html` | https://hdr.undp.org/terms-use | 4 Dec 2026 | `288aeeec5facb1951d57ce913d7c0eb499398eda0c2d6cf7fa9071ed2d03f545` |
 
 Notes:
 
-- The downloads page links the HDR 2025 files (data to 2023) as the latest edition; the site mentions a forthcoming 2026 report but no 2026 data files were linked on 2026-11-29.
+- The downloads page, as archived on 2026-12-04, links the HDR 2026 files (HDR26_...) as the latest edition, with data to 2025.
 - The CSV is encoded in Windows-1252, not UTF-8 (two names: Côte d'Ivoire, Türkiye). `scripts/build.mjs` decodes it as Windows-1252 and writes UTF-8.
-- The CSV has 206 rows: 195 countries and territories and 11 aggregates (UNDP codes ZZA.VHHD to ZZK.WORLD), and wide columns `<indicator>_<year>`. Missing values are empty cells. The metadata workbook gives each short name's full name and years: HDI, components, GDI, GII and PHDI 1990-2023; IHDI 2010-2023; GNI per capita in 2021 PPP$. It also notes that inequality in income uses 2022 values for 2023 and maternal mortality uses 2020 values for 2021-2023 (neither column is in this dataset, but both feed the IHDI and GII).
+- The CSV has 206 rows: 195 countries and territories and 11 aggregates (UNDP codes ZZA.VHHD to ZZK.WORLD), and wide columns `<indicator>_<year>`. Missing values are empty cells. The metadata workbook gives each short name's full name and years: HDI, components, GDI, GII and PHDI 1990-2025; IHDI 2010-2025; ranks and GDI groups for 2025; GNI per capita in 2021 PPP$. It also notes that maternal mortality uses 2023 values for 2024-2025, and carbon dioxide emissions and material footprint use 2024 values for 2025 (none of these columns is in this dataset, but they feed the GII and PHDI). North Korea and Monaco have no HDI and an empty human development group.
 - This dataset keeps the HDI, its four components, the IHDI, GDI, GII and PHDI. The other columns (sex-disaggregated HDI components, GII and IHDI components, CO2 and material footprint, population, ranks other than those in `countries.csv`) are left in the archived CSV.
-- Build-time checks: the HDI recomputed from the four published components with the HDR 2025 goalposts (life expectancy 20-85, expected schooling 0-18, mean schooling 0-15, GNI per capita 100-75,000, each index capped at 1, geometric mean) matches the published HDI within 0.0005 for all 5,940 country-years with all four components; IHDI and PHDI never exceed the HDI of the same year; indices lie in 0-1.
+- Build-time checks: the HDI recomputed from the four published components with the goalposts in `scripts/build.mjs` (life expectancy 20-85, expected schooling 0-18, mean schooling 0-15, GNI per capita 100-75,000, each index capped at 1, geometric mean) matches the published HDR 2026 HDI within 0.0005 for all 6,365 country-years with all four components; IHDI and PHDI never exceed the HDI of the same year; the HDI, IHDI, GII and PHDI lie in 0-1 (the GDI, a female-to-male ratio, can exceed 1).
 
 ## Licence
 
@@ -39,4 +39,4 @@ and recommends this text to accompany publication of the HDI dataset (quoted as 
 
 We label the licence CC-BY-3.0 in `datapackage.json` (the checker's allowlist has no IGO variant), with the IGO licence named and linked in its title, as for `world-population-prospects`. Changes made: reshaped from wide to long, subset of indicators, re-encoded to UTF-8, aggregates flagged. UNDP's terms require data incorporated into internal servers to remain current and comply with updates; identifying the edition alone would not establish compliance. This package is therefore living: a monthly job (`.github/workflows/update.yml`) checks the downloads page and replaces the whole series when UNDP publishes a new edition or revises the current one. The edition used is named throughout, since values are not comparable across editions.
 
-Recommended citation (metadata workbook): "Source: UNDP (United Nations Development Programme). 2025. Human Development Report 2025 - A matter of choice: People and possibilities in the age of AI. New York."
+Recommended citation (HDR 2026 metadata workbook): "Source: UNDP (United Nations Development Programme). 2026. Human Development Report 2026 — Thriving Together: Advancing Human Development on a Shared Path for People and Nature. New York."
